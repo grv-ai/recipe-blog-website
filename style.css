@@ -1,0 +1,332 @@
+/* CSS Variables for Easy Theming */
+:root {
+    --primary-color: #D32F2F; /* Deep red for Indian theme */
+    --secondary-color: #FF5722; /* Orange accent */
+    --accent-color: #FFC107; /* Gold for highlights */
+    --background-color: #FFF8E1; /* Light cream background */
+    --text-color: #333; /* Dark text */
+    --light-text: #FFF; /* White text */
+    --shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadows */
+    --border-radius: 12px; /* Rounded corners */
+    --transition: all 0.3s ease; /* Smooth transitions */
+}
+
+/* Global Styles */
+body {
+    font-family: 'Poppins', sans-serif; /* Modern, readable font */
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, var(--background-color) 0%, #FFE0B2 100%); /* Subtle gradient background */
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); /* Gradient header */
+    color: var(--light-text);
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    margin-top: 1rem;
+}
+
+#search {
+    padding: 0.75rem;
+    width: 100%;
+    max-width: 400px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+#search:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-color);
+    transform: scale(1.02);
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Section Headers */
+section h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Recipe Grid */
+.recipes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.recipe-preview {
+    background: var(--light-text);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    overflow: hidden;
+    position: relative;
+}
+
+.recipe-preview:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.recipe-preview img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.recipe-preview:hover img {
+    transform: scale(1.05);
+}
+
+.recipe-preview h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+}
+
+.recipe-preview p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.recipe-preview a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.recipe-preview a:hover h3 {
+    color: var(--secondary-color);
+}
+
+/* Individual Recipe Page */
+.recipe {
+    background: var(--light-text);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.recipe h2 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.recipe img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: var(--border-radius);
+    display: block;
+    margin: 0 auto 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.recipe h3 {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.recipe ul, .recipe ol {
+    padding-left: 1.5rem;
+}
+
+.recipe li {
+    margin-bottom: 0.5rem;
+}
+
+.recipe p {
+    font-weight: 500;
+    color: var(--text-color);
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--primary-color);
+    color: var(--light-text);
+    margin-top: 3rem;
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+}
+
+footer a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    .recipes {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .recipe-preview {
+        padding: 1rem;
+    }
+    .recipe {
+        padding: 1.5rem;
+    }
+    section h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Accessibility and Print */
+@media print {
+    body {
+        background: white;
+    }
+    .recipe-preview, .recipe {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+/* Animation for Loading (Optional) */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.recipe-preview, .recipe {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* =========================
+   DARK MODE TOGGLE BUTTON
+========================= */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--accent-color);
+    color: #000;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+}
+/* =========================
+   DARK MODE STYLES
+========================= */
+body.dark {
+    --background-color: #121212;
+    --text-color: #e0e0e0;
+    --light-text: #1e1e1e;
+}
+
+/* Background fix */
+body.dark {
+    background: linear-gradient(135deg, #121212, #1c1c1c);
+}
+
+/* Cards */
+body.dark .recipe,
+body.dark .recipe-preview {
+    background: #1e1e1e;
+    color: var(--text-color);
+}
+
+/* Header & Footer */
+body.dark header {
+    background: linear-gradient(135deg, #000, #333);
+}
+
+body.dark footer {
+    background: #000;
+}
+
+/* Text tweaks */
+body.dark .recipe-preview p,
+body.dark .recipe li {
+    color: #ccc;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+/* =========================
+   TOGGLE ANIMATION
+========================= */
+
+body {
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+header, footer,
+.recipe-preview, .recipe {
+    transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Toggle Button Animation */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.theme-toggle::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 100%;
+    background: rgba(255,255,255,0.4);
+    transfor
